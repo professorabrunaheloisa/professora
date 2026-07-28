@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bruna Heloisa — Aulas de Reforço de Português</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,900;1,500&family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&family=Yellowtail&display=swap');
+
+  :root {
+    --paper: #FBF7F2;
+    --rule-blue: #E4D9EF;
+    --margin-red: #8B5E3C;
+    --ink: #3D2B24;
+    --ink-soft: #715C4E;
+    --check-green: #7C5A9E;
+    --highlight: #EDE0F5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #DED0E6;
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 40px auto;
+    background: var(--paper);
+    background-image:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 38px,
+        var(--rule-blue) 39px
+      );
+    background-position: 0 160px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.18);
+    position: relative;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .margin-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 72px;
+    width: 2px;
+    background: var(--margin-red);
+    opacity: 0.55;
+  }
+
+  header {
+    padding: 56px 60px 40px 100px;
+    position: relative;
+  }
+
+  .eyebrow {
+    font-family: 'Caveat', cursive;
+    font-size: 1.4rem;
+    color: var(--margin-red);
+    transform: rotate(-2deg);
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+
+  .name-mark {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .name-mark .script {
+    font-family: 'Yellowtail', cursive;
+    font-size: 2.1rem;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .name-mark .display {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 2.3rem;
+    letter-spacing: -0.01em;
+  }
+
+  .name-mark .display .first {
+    color: var(--check-green);
+  }
+
+  .name-mark .display .last {
+    color: var(--margin-red);
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 2.6rem;
+    color: var(--ink);
+    line-height: 1.15;
+    max-width: 620px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--check-green);
+  }
+
+  .subtitle {
+    margin-top: 18px;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    max-width: 520px;
+  }
+
+  .grade-stamp {
+    position: absolute;
+    top: 50px;
+    right: 60px;
+    width: 92px;
+    height: 92px;
+    border: 3px solid var(--margin-red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(8deg);
+    font-family: 'Caveat', cursive;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--margin-red);
+  }
+
+  .doodle {
+    position: absolute;
+    opacity: 0.9;
+  }
+
+  .doodle-heart {
+    top: 150px;
+    right: 128px;
+    width: 26px;
+    transform: rotate(-12deg);
+    color: var(--margin-red);
+  }
+
+  .doodle-pen {
+    top: 158px;
+    right: 190px;
+    width: 34px;
+    transform: rotate(18deg);
+    color: var(--check-green);
+  }
+
+  .doodle-book {
+    top: 40px;
+    right: 200px;
+    width: 34px;
+    transform: rotate(-8deg);
+    color: var(--check-green);
+  }
+
+  section {
+    padding: 8px 60px 8px 100px;
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'Caveat', cursive;
+    font-size: 1.3rem;
+    color: var(--check-green);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::before {
+    content: "✓";
+    font-weight: 700;
+  }
+
+  .block-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    margin-top: 4px;
+  }
+
+  .modes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 20px 0 36px;
+  }
+
+  .mode-card {
+    background: #ffffffaa;
+    border: 1px solid var(--rule-blue);
+    border-radius: 6px;
+    padding: 20px 22px;
+  }
+
+  .mode-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .mode-card p {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+
+  .mode-card .tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: var(--highlight);
+    padding: 3px 9px;
+    border-radius: 3px;
+    color: #6b5e1f;
+  }
+
+  .credentials {
+    margin: 10px 0 40px;
+    padding-left: 4px;
+  }
+
+  .credentials li {
+    list-style: none;
+    padding: 6px 0 6px 30px;
+    position: relative;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+
+  .credentials li svg {
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 16px;
+    height: 16px;
+    color: var(--margin-red);
+  }
+
+  .schedule {
+    margin: 10px 0 40px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .schedule span {
+    background: #ffffffaa;
+    border: 1px solid var(--rule-blue);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  footer {
+    padding: 40px 60px 60px 100px;
+    position: relative;
+  }
+
+  .cta {
+    display: inline-block;
+    background: var(--check-green);
+    color: var(--paper);
+    text-decoration: none;
+    padding: 14px 30px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .cta:hover {
+    background: var(--margin-red);
+    transform: translateY(-2px);
+  }
+
+  .contact-info {
+    margin-top: 22px;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+
+  .contact-info strong {
+    color: var(--ink);
+  }
+
+  .signature {
+    margin-top: 36px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.6rem;
+    color: var(--ink-soft);
+    transform: rotate(-1deg);
+  }
+
+  @media (max-width: 640px) {
+    .page { margin: 0; border-radius: 0; }
+    .margin-line { left: 36px; }
+    header, section, footer { padding-left: 56px; padding-right: 28px; }
+    h1 { font-size: 2rem; }
+    .grade-stamp { display: none; }
+    .modes { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="margin-line"></div>
+
+  <header>
+    <div class="name-mark">
+      <span class="script">prof.ª</span>
+      <span class="display"><span class="first">Bruna</span> <span class="last">Heloisa</span></span>
+    </div>
+    <h1>Aulas de Português que fazem <em>sentido</em> pro seu filho.</h1>
+    <p class="subtitle">Com a Prof.ª Bruna Heloisa — licenciada em Letras, professora de Fundamental II desde 2022. Aulas online para qualquer cidade, ou presenciais em Novais-SP.</p>
+    <div class="grade-stamp">10</div>
+
+    <svg class="doodle doodle-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 6.5c-1.7-1.2-4-1.7-6-1.5v12.5c2 -0.2 4.3 0.3 6 1.5c1.7-1.2 4-1.7 6-1.5V5c-2-0.2-4.3 0.3-6 1.5Z"/>
+      <path d="M12 6.5v12.5"/>
+    </svg>
+
+    <svg class="doodle doodle-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 20l1.2-4.4L15.8 5c.9-.9 2.4-.9 3.2 0 .9.9.9 2.3 0 3.2L8.4 18.8 4 20Z"/>
+      <path d="M14 6.8l3.2 3.2"/>
+    </svg>
+
+    <svg class="doodle doodle-heart" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 20.5s-7.5-4.6-9.8-9.1C.7 8 2.2 4.6 5.6 3.9c2-.4 3.9.5 5 2.1 1.1-1.6 3-2.5 5-2.1 3.4.7 4.9 4.1 3.4 7.5-2.3 4.5-9.8 9.1-9.8 9.1Z"/>
+    </svg>
+  </header>
+
+  <section>
+    <div class="section-label">modalidades</div>
+    <div class="block-title">Escolha o que funciona melhor</div>
+    <div class="modes">
+      <div class="mode-card">
+        <h3>Online</h3>
+        <p>Por chamada de vídeo, de qualquer cidade. Ideal pra rotina corrida — a aula vai até vocês.</p>
+        <span class="tag">Qualquer lugar</span>
+      </div>
+      <div class="mode-card">
+        <h3>Presencial</h3>
+        <p>Na casa do aluno, exclusivo para Novais-SP. Acompanhamento de perto, sem sair de casa.</p>
+        <span class="tag">Só em Novais</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">o que trabalhamos</div>
+    <ul class="credentials">
+      <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-9.8-9.1C.7 8 2.2 4.6 5.6 3.9c2-.4 3.9.5 5 2.1 1.1-1.6 3-2.5 5-2.1 3.4.7 4.9 4.1 3.4 7.5-2.3 4.5-9.8 9.1-9.8 9.1Z"/></svg>Gramática e interpretação de texto — foco no Fundamental II</li>
+      <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-9.8-9.1C.7 8 2.2 4.6 5.6 3.9c2-.4 3.9.5 5 2.1 1.1-1.6 3-2.5 5-2.1 3.4.7 4.9 4.1 3.4 7.5-2.3 4.5-9.8 9.1-9.8 9.1Z"/></svg>Redação e produção textual, com correção detalhada</li>
+      <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-9.8-9.1C.7 8 2.2 4.6 5.6 3.9c2-.4 3.9.5 5 2.1 1.1-1.6 3-2.5 5-2.1 3.4.7 4.9 4.1 3.4 7.5-2.3 4.5-9.8 9.1-9.8 9.1Z"/></svg>Reforço para provas, recuperação e acompanhamento contínuo</li>
+      <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-9.8-9.1C.7 8 2.2 4.6 5.6 3.9c2-.4 3.9.5 5 2.1 1.1-1.6 3-2.5 5-2.1 3.4.7 4.9 4.1 3.4 7.5-2.3 4.5-9.8 9.1-9.8 9.1Z"/></svg>Preparação para vestibulinho e processos seletivos</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-label">horários</div>
+    <div class="schedule">
+      <span>Tardes, a partir das 14h</span>
+      <span>Início de noite disponível</span>
+      <span>Pacotes mensais ou aula avulsa</span>
+    </div>
+  </section>
+
+  <footer>
+    <a class="cta" href="mailto:professorabrunaheloisa@gmail.com">Entrar em contato</a>
+    <div class="contact-info">
+      <div class="name-mark" style="margin-top:6px;">
+        <span class="script">prof.ª</span>
+        <span class="display" style="font-size:1.6rem;"><span class="first">Bruna</span> <span class="last">Heloisa</span></span>
+      </div>
+      Novais-SP<br>
+      professorabrunaheloisa@gmail.com
+    </div>
+    <div class="signature">— até já na aula :)</div>
+  </footer>
+</div>
+
+</body>
+</html>
